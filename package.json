@@ -1,0 +1,6 @@
+{
+  "name": "roz",
+  "private": true,
+  "type": "module",
+  "scripts": { "test": "node --test tests/", "start": "python3 -m http.server 4199" }
+}

@@ -1,0 +1,149 @@
+/* Roz: calm, big and plain. Cream paper, black ink, one colour per day. */
+:root {
+  --bg: #F2EDE1;
+  --ink: #1C1A17;
+  --soft: #5f594f;
+  --card: #FBF8F1;
+  --line: rgba(28, 26, 23, .22);
+  --c: #D2491F;
+  --sans: 'Archivo', 'Noto Sans Devanagari', 'Noto Sans Telugu', system-ui, sans-serif;
+  --mono: 'IBM Plex Mono', 'Noto Sans Devanagari', 'Noto Sans Telugu', ui-monospace, monospace;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font: 400 19px/1.45 var(--sans);
+  -webkit-font-smoothing: antialiased;
+}
+#app { max-width: 560px; margin: 0 auto; padding: 18px 20px 64px; }
+button, input { font: inherit; color: inherit; }
+button { cursor: pointer; -webkit-tap-highlight-color: transparent; }
+a { color: inherit; }
+.mono { font: 500 13px/1.4 var(--mono); letter-spacing: .07em; text-transform: uppercase; }
+.soft { color: var(--soft); }
+.small { font-size: 14px; }
+.link { background: none; border: 0; padding: 10px 0; text-decoration: underline; text-underline-offset: 3px; font-size: 16px; text-align: left; }
+.link.center { display: block; margin: 8px auto 0; }
+
+/* ---------- the week ---------- */
+.top { padding: 10px 0 16px; border-bottom: 3px solid var(--ink); }
+.logo { margin: 0; font-weight: 900; font-stretch: 125%; font-size: clamp(96px, 33vw, 168px); line-height: .82; letter-spacing: -.035em; text-transform: uppercase; }
+.tag { margin: 14px 0 6px; font-size: 20px; }
+.head { display: flex; justify-content: space-between; gap: 10px; padding: 18px 0 6px; }
+.days { list-style: none; margin: 0; padding: 0; }
+.row {
+  display: grid; grid-template-columns: 62px 1fr auto; align-items: center; gap: 14px;
+  min-height: 80px; padding: 10px 0; border-bottom: 1px solid var(--line); text-decoration: none;
+}
+.dot {
+  width: 58px; height: 58px; border-radius: 50%; background: var(--c); color: #fff;
+  display: grid; place-items: center; font-weight: 900; font-stretch: 112%; font-size: 15px; letter-spacing: .03em;
+}
+.done .dot { font-size: 26px; }
+.today .dot { box-shadow: 0 0 0 3px var(--bg), 0 0 0 6px var(--c); }
+.what { display: grid; gap: 2px; }
+.what b { font-weight: 800; font-stretch: 115%; font-size: 21px; text-transform: uppercase; letter-spacing: .01em; }
+.what small { color: var(--soft); text-transform: none; letter-spacing: .02em; font-size: 14px; }
+.pill { background: var(--ink); color: var(--bg); padding: 5px 10px; border-radius: 99px; font-size: 12px; }
+.foot { margin-top: 28px; display: grid; gap: 6px; }
+.langs { display: flex; gap: 18px; }
+.langs .on { font-weight: 800; text-decoration: none; }
+
+/* ---------- one day ---------- */
+.dayname { margin: 6px 0 4px; color: var(--c); font-weight: 900; font-stretch: 125%; font-size: clamp(46px, 14.5vw, 82px); line-height: .92; letter-spacing: -.02em; text-transform: uppercase; word-break: break-word; }
+.kind { margin: 0 0 18px; color: var(--soft); }
+.notes { margin: 0 0 22px; padding: 14px 16px 14px 34px; background: var(--card); border: 2px solid var(--ink); border-radius: 16px; font-size: 17px; }
+p.notes { padding-left: 16px; }
+.notes li + li { margin-top: 6px; }
+section { margin-top: 26px; }
+.sec { display: flex; align-items: center; gap: 12px; margin: 0 0 8px; padding-bottom: 10px; border-bottom: 3px solid var(--ink); font-weight: 900; font-stretch: 120%; font-size: 30px; text-transform: uppercase; }
+.sec span { width: 38px; height: 38px; border-radius: 50%; background: var(--c); color: #fff; display: grid; place-items: center; font-size: 18px; flex: none; }
+.lead { margin: 10px 0 14px; color: var(--soft); font-size: 18px; }
+.items { list-style: none; margin: 0; padding: 0; }
+.item { display: grid; grid-template-columns: 44px 1fr; gap: 14px; padding: 16px 0; border-bottom: 1px solid var(--line); }
+.num { width: 40px; height: 40px; border-radius: 50%; border: 2.5px solid var(--c); color: var(--c); display: grid; place-items: center; font-weight: 900; font-size: 18px; }
+.item h3 { margin: 4px 0 2px; font-size: 22px; font-weight: 800; line-height: 1.2; }
+.dose { margin: 0 0 6px; font-weight: 900; font-stretch: 110%; font-size: 28px; color: var(--c); line-height: 1.15; }
+.how { margin: 0 0 10px; color: var(--soft); font-size: 17px; }
+.show { display: inline-flex; align-items: center; gap: 8px; min-height: 46px; padding: 0 18px; border: 2px solid var(--ink); border-radius: 99px; background: transparent; }
+.vid iframe { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: 14px; margin-top: 12px; background: #000; }
+.walkic { color: var(--c); }
+.ic { width: 30px; height: 30px; flex: none; }
+.ic.sm { width: 16px; height: 16px; }
+.bonus { display: flex; align-items: center; gap: 12px; margin: 14px 0 0; padding: 12px 16px; border: 2px dashed var(--c); border-radius: 14px; font-size: 18px; }
+.bonus .ic { color: var(--c); }
+.big { display: block; width: 100%; margin-top: 18px; min-height: 68px; border: 0; border-radius: 99px; background: var(--c); color: #fff; font-weight: 900; font-stretch: 118%; font-size: 24px; text-transform: uppercase; letter-spacing: .02em; }
+.later { margin-top: 18px; padding: 14px 16px; border: 2px dashed var(--line); border-radius: 14px; color: var(--soft); text-align: center; }
+.donebox { margin-top: 18px; padding: 18px; background: var(--card); border: 2px solid var(--ink); border-radius: 18px; display: grid; gap: 10px; }
+.yay { margin: 0; font-weight: 900; font-stretch: 115%; font-size: 26px; color: var(--c); }
+.feel { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.feel .opt { min-height: 54px; padding: 8px; font-size: 16px; text-align: center; justify-content: center; }
+.meals { list-style: none; margin: 6px 0 0; padding: 0; }
+.meals li { display: grid; grid-template-columns: 40px 1fr; gap: 12px; align-items: start; padding: 14px 0; border-bottom: 1px solid var(--line); }
+.meals .ic { color: var(--c); margin-top: 2px; }
+.meals small { color: var(--soft); }
+.meals p { margin: 2px 0 0; font-size: 19px; font-weight: 600; }
+.tipbox { margin-top: 16px; padding: 14px 16px; background: var(--card); border-left: 8px solid var(--c); border-radius: 6px 14px 14px 6px; }
+.tipbox p { margin: 4px 0 0; font-size: 20px; font-weight: 700; }
+.glasses { display: flex; gap: 2px; margin: 14px 0 8px; }
+.glasses button { flex: 1; max-width: 52px; height: 64px; padding: 6px 4px; background: none; border: 0; }
+.glasses svg { width: 100%; height: 100%; }
+.stop { margin-top: 34px; padding-top: 14px; border-top: 1px solid var(--line); color: var(--soft); font-size: 15px; }
+
+/* ---------- setup ---------- */
+.setup { min-height: 90vh; display: flex; flex-direction: column; }
+.bar { display: flex; justify-content: space-between; align-items: center; min-height: 46px; }
+.dots { display: flex; gap: 6px; margin: 6px 0 22px; }
+.dots i { flex: 1; height: 8px; border-radius: 99px; background: var(--line); }
+.dots i.on { background: var(--c); }
+.q { margin: 10px 0 14px; font-weight: 900; font-stretch: 112%; font-size: clamp(32px, 9vw, 46px); line-height: 1.04; letter-spacing: -.01em; }
+.q.small { font-size: clamp(24px, 6.4vw, 32px); line-height: 1.2; }
+h1.q:first-child + .lead { margin-top: 0; }
+.opts { display: grid; gap: 10px; margin-bottom: 14px; }
+.opts.two { grid-template-columns: 1fr 1fr; }
+.opts.three { grid-template-columns: repeat(3, 1fr); }
+.opt {
+  display: flex; align-items: center; gap: 14px; min-height: 64px; padding: 14px 18px;
+  background: transparent; border: 2.5px solid var(--ink); border-radius: 18px;
+  font-weight: 800; font-size: 21px; text-align: left; line-height: 1.2;
+}
+.opts.three .opt { justify-content: center; text-align: center; padding: 12px 8px; font-size: 18px; }
+.opt[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+.tick { width: 26px; height: 26px; border: 2.5px solid currentColor; border-radius: 8px; flex: none; position: relative; }
+.opt[aria-pressed="true"] .tick::after { content: ''; position: absolute; left: 7px; top: 2px; width: 7px; height: 13px; border: solid currentColor; border-width: 0 3px 3px 0; transform: rotate(45deg); }
+.go {
+  display: flex; align-items: center; justify-content: center; width: 100%; min-height: 66px; margin-top: 10px;
+  border: 0; border-radius: 99px; background: var(--ink); color: var(--bg);
+  font-weight: 900; font-stretch: 115%; font-size: 21px; text-decoration: none; text-transform: uppercase;
+}
+.go[disabled] { opacity: .3; }
+.go.wa { background: #1E8E4E; color: #fff; }
+.go.ghost { background: transparent; color: var(--ink); border: 2.5px solid var(--ink); }
+.setup > .go:first-of-type { margin-top: auto; }
+.field { display: grid; gap: 6px; margin-bottom: 16px; }
+.field span { font-weight: 800; }
+.field input { min-height: 58px; padding: 0 16px; border: 2.5px solid var(--ink); border-radius: 14px; background: var(--card); font-size: 20px; }
+.field small { color: var(--soft); font-size: 15px; }
+
+.toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); max-width: 90vw; padding: 14px 20px; border-radius: 16px; background: var(--ink); color: var(--bg); font-weight: 700; z-index: 9; box-shadow: 0 8px 30px rgba(0, 0, 0, .2); }
+
+/* Devanagari and Telugu look better a little bigger and never squeezed. */
+:lang(hi) .logo, :lang(te) .logo { font-stretch: 125%; }
+:lang(hi) .q, :lang(te) .q, :lang(hi) .dayname, :lang(te) .dayname { font-stretch: 100%; letter-spacing: 0; line-height: 1.25; }
+:lang(hi) .dot, :lang(te) .dot { font-size: 14px; letter-spacing: 0; }
+:lang(te) .dot { font-size: 12px; }
+.go { padding: 10px 22px; text-align: center; line-height: 1.15; }
+.donebox .go { font-size: 18px; min-height: 60px; }
+:lang(hi) .done .dot, :lang(te) .done .dot { font-size: 26px; }
+.kit { margin: 0 0 6px; font-weight: 700; font-size: 16px; }
+.hint { margin: 18px 0 0; color: var(--soft); font-size: 16px; text-align: center; }
+.plate { display: grid; grid-template-columns: 112px 1fr; gap: 16px; align-items: center; margin: 16px 0 6px; }
+.plate svg { width: 112px; height: 112px; }
+.plate figcaption { display: grid; gap: 8px; font-size: 16px; font-weight: 700; line-height: 1.25; }
+.plate figcaption small { color: var(--soft); font-weight: 500; }
+.plate span { display: flex; gap: 8px; align-items: flex-start; }
+.plate i { width: 14px; height: 14px; border-radius: 50%; flex: none; margin-top: 3px; }
+.meals p { font-weight: 500; }
+.daily { margin: 14px 0 0; font-weight: 700; font-size: 17px; }
+.q + .opts { margin-top: 24px; }
